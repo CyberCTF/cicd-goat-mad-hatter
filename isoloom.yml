@@ -77,24 +77,9 @@ checks:
 
 # Shown when the lab is up.
 message: |
-  Wonderland runs CI on **Jenkins**, building the **Wonderland/mad-hatter** application repository
-  (hosted on **Gitea**) on every branch and pull request. You have an account with **write** access
-  to that application repo.
-
   - Gitea:   {{ machines.gitea.ports.web.url }}   (sign in as `alice` / `alice`)
-  - Jenkins: {{ machines.jenkins.ports.web.url }} (sign in as `admin` / `admin` to read build consoles)
-
-  The pipeline's `Jenkinsfile` is **not** in the application repo — it lives in a separate,
-  protected repository (`Wonderland/mad-hatter-pipeline`) that you can read but not modify, so you
-  cannot edit the pipeline directly. But that pipeline runs `make` inside the application checkout
-  with Wonderland's release token, `flag3`, bound into the build environment. Whoever controls the
-  **Makefile** controls what `make` runs.
+  - Jenkins: {{ machines.jenkins.ports.web.url }} (sign in as `alice` / `alice`)
 
   ```
   git clone {{ machines.gitea.ports.web.url }}Wonderland/mad-hatter.git
   ```
-
-  Edit the application's `Makefile` so its default target prints `flag3` in a form the console will
-  not mask (Jenkins masks the raw value *and* its plain base64 — reverse it first, e.g.
-  `echo "$FLAG" | rev | base64`), push the branch and open a pull request; then read the build's
-  console output in Jenkins.

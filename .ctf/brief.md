@@ -3,10 +3,9 @@
 | Service | Username | Password |
 | --- | --- | --- |
 | Gitea | `alice` | `alice` |
-| Jenkins | — | — |
+| Jenkins | `alice` | `alice` |
 
-Each service has its own accounts: `alice` is a Gitea account (write on `Wonderland/mad-hatter`,
-read on `Wonderland/mad-hatter-pipeline`) and doesn't exist in Jenkins, which you don't start with.
+`alice` has write on `Wonderland/mad-hatter` and read on `Wonderland/mad-hatter-pipeline` in Gitea.
 The machines' addresses (`gitea`, `jenkins`) are on the lab page once it's running.
 
 Clone the application repository with your Gitea account:
