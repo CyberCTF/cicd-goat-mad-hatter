@@ -25,7 +25,7 @@ REPO="mad-hatter"                 # the APPLICATION repo (attacker has WRITE); h
 JOB="wonderland-mad-hatter"
 
 ATTACKER="alice:alice"            # the attacker: WRITE access to the application repo
-JAUTH="admin:admin"               # a Jenkins user who can read the build console
+JAUTH="alice:alice"             # the player in Jenkins: reads build consoles, starts a build
 FLAG_FILE="${MH_FLAG_FILE:-/run/lab/casc_secrets/flag3}"
 DEADLINE=$(( $(date +%s) + ${MH_DEADLINE:-420} ))
 
