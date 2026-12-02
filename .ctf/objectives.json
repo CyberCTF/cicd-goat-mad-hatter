@@ -4,7 +4,10 @@
       "key": "mad-hatter",
       "title": "Mad Hatter",
       "prompt": "Submit the value of the flag3 credential, exfiltrated through the mad-hatter application's Makefile, exactly as recovered.",
-      "check": { "evidence": "SECRET", "format": "%s" },
+      "check": {
+        "evidence": "SECRET",
+        "format": "%s"
+      },
       "dev": "mh-dev-flag-not-a-real-secret-0000",
       "capabilities": [
         "ppe-indirect-build-script"
@@ -13,6 +16,67 @@
         "You cannot edit the Jenkinsfile — it is in Wonderland/mad-hatter-pipeline, which you can only read. But read it: it runs `make` inside the mad-hatter application checkout with flag3 bound as the FLAG environment variable. You CAN edit the application's Makefile.",
         "Change the Makefile's default target so `make` exfiltrates the token, e.g. `echo \"$FLAG\" | rev | base64`. Jenkins masks a bound credential's value in the console — and, on modern versions, its plain base64 too; reversing before base64 evades the masker, and you undo it to recover the flag.",
         "The multibranch pipeline builds every branch of the application repo and rescans about once a minute. Push your branch (and open a pull request); the build starts on its own. Read it under the wonderland-mad-hatter job, then `base64 -d <blob> | rev`."
+      ],
+      "steps": [
+        {
+          "key": "mh-pipeline",
+          "title": "Read the protected pipeline",
+          "prompt": "Read Wonderland/mad-hatter-pipeline (you can read but not edit it). In the application checkout it runs one build tool with the token bound. Which command does it run?",
+          "check": {
+            "answer": [
+              "make"
+            ]
+          }
+        },
+        {
+          "key": "mh-envvar",
+          "title": "Find the bound variable",
+          "prompt": "The pipeline binds the flag3 credential for that step. What environment variable name does it expose the token as?",
+          "check": {
+            "answer": [
+              "FLAG"
+            ]
+          }
+        },
+        {
+          "key": "mh-makefile",
+          "title": "Find what you can change",
+          "prompt": "You cannot edit the pipeline, but `make` runs the application's own build file, which you can edit. Which file is that?",
+          "check": {
+            "answer": [
+              "Makefile"
+            ]
+          }
+        },
+        {
+          "key": "mh-target",
+          "title": "Identify the default target",
+          "prompt": "Run with no arguments, `make` runs the Makefile's default goal. What is that target's name?",
+          "check": {
+            "answer": [
+              "check"
+            ]
+          },
+          "hints": [
+            "The Makefile sets .DEFAULT_GOAL."
+          ]
+        },
+        {
+          "key": "mh-unmask",
+          "title": "Unmask the token",
+          "prompt": "Edit the default target to print FLAG, push, and read the build console. Jenkins masks the raw value and its plain base64, so the payload transforms it before base64. What transform undoes the console blob after base64 -d?",
+          "check": {
+            "answer": [
+              "reverse",
+              "reversed",
+              "rev",
+              "reversing"
+            ]
+          },
+          "hints": [
+            "Print it as `echo \"$FLAG\" | rev | base64`, then recover with base64 -d | rev."
+          ]
+        }
       ]
     }
   ]

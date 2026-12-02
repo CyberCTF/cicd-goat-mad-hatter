@@ -1,11 +1,13 @@
 ## Your accounts
 
-| Service | Where | Username | Password | What you can do |
-| --- | --- | --- | --- | --- |
-| Gitea | `gitea` machine, web port | `alice` | `alice` | Write to `Wonderland/mad-hatter` (push branches, open pull requests); read `Wonderland/mad-hatter-pipeline` |
+| Service | Username | Password |
+| --- | --- | --- |
+| Gitea | `alice` | `alice` |
+| Jenkins | — | — |
 
-`alice` is a Gitea account only: it doesn't exist in Jenkins (the `jenkins` machine). The
-machines' addresses are on the lab page once the lab is running.
+Each service has its own accounts: `alice` is a Gitea account (write on `Wonderland/mad-hatter`,
+read on `Wonderland/mad-hatter-pipeline`) and doesn't exist in Jenkins, which you don't start with.
+The machines' addresses (`gitea`, `jenkins`) are on the lab page once it's running.
 
 Clone the application repository with your Gitea account:
 
