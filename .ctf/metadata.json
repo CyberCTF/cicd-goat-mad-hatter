@@ -5,6 +5,7 @@
   "description": "A Jenkins pipeline builds the Wonderland/mad-hatter application from Gitea, but its Jenkinsfile lives in a separate, protected repository, and it runs `make` in the application checkout with the flag3 token bound. With write access to the application repository only, poison its Makefile to exfiltrate the token (OWASP CICD-SEC-4, Indirect Poisoned Pipeline Execution).",
   "category": "cicd",
   "difficulty": 2,
+  "launch_minutes": 5,
   "evidence_kind": "SECRET",
   "capabilities": [
     "ppe-indirect-build-script"
